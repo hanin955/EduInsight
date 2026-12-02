@@ -3,7 +3,7 @@ services:
     name: eduinsight-api
     runtime: node
     rootDir: backend
-    buildCommand: npm ci --omit=dev
+    buildCommand: npm ci --omit=dev && cd .. && npm --prefix frontend ci && npm --prefix frontend run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
